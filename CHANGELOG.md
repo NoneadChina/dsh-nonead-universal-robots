@@ -2,6 +2,15 @@
 
 This project adheres to [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
 
+## [0.9.2] - 2026-12-07
+
+### Compatibility — verified against and recorded for host DSH `0.2.3-alpha.4` (non-breaking; declaration window unchanged)
+
+- **No peer declaration changed**: `>=0.2.3-0 <0.2.4` for `@deepseek-ai/dsh` / `dsh-tools`, `>=4.2.0-0 <4.2.1` for cordis and `>=3.20.0-0 <3.20.1` for schemastery already cover the new alpha pre-release; the older `0.2.1`–`0.2.2`, cordis `4.0.5`/`4.0.6` and schemastery `3.18.5`/`3.18.6` windows are kept verbatim.
+- **The host measured on this machine is DSH `0.2.3-alpha.4` / cordis `4.2.0-alpha.3` / schemastery `3.20.0-alpha.3`**: one entry added per matrix, growing it to **13/13/10/10** versions.
+- **Verification**: `npm run check:host:strict` passes — 4 peers satisfied against the installed host, 4 matrices green, all 104 tools register through the host's real DSL, the 4 twin read-only routes and the `dsh.client` declaration pass; `npm run check` and `npm test` pass.
+- **No runtime behaviour change**: the 0.9.1 server and client code runs unchanged on that host (the profile on this machine runs 0.9.1 against the alpha.4 host, with all 104 tools visible in this session).
+
 ## [0.9.1] - 2026-11-27
 
 ### Compatibility — widen the window to host DSH `0.2.3-alpha.2` (non-breaking; every older version stays covered)

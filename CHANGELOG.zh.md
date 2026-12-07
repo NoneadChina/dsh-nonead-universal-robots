@@ -2,6 +2,15 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/) 与 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.9.2] - 2026-12-07
+
+### 兼容性 —— 实测并收录宿主 DSH `0.2.3-alpha.4`（非破坏性，声明窗口不变）
+
+- **peer 声明一字未改**：`@deepseek-ai/dsh` / `dsh-tools` 的 `>=0.2.3-0 <0.2.4`、cordis 的 `>=4.2.0-0 <4.2.1`、schemastery 的 `>=3.20.0-0 <3.20.1` 本就覆盖新的 alpha 预发布；`0.2.1`～`0.2.2` 与 cordis `4.0.5`/`4.0.6`、schemastery `3.18.5`/`3.18.6` 的旧窗口原样保留。
+- **本机宿主实测为 DSH `0.2.3-alpha.4` / cordis `4.2.0-alpha.3` / schemastery `3.20.0-alpha.3`**：向后兼容矩阵各补一条，扩到 **13/13/10/10** 个版本。
+- **校验**：`npm run check:host:strict` 全部通过 —— 4 个 peer 满足宿主实装版本、4 个兼容矩阵全绿、104/104 工具在宿主真实 DSL 注册成功、4 条孪生只读路由与 `dsh.client` 声明均通过；`npm run check` 与 `npm test` 通过。
+- **无运行时行为变更**：0.9.1 的服务端与客户端代码在该宿主上原样工作（本机 profile 装的 0.9.1 正运行于 alpha.4 宿主，104 个工具在本会话可见）。
+
 ## [0.9.1] - 2026-11-27
 
 ### 兼容性 —— 支持窗口扩到宿主 DSH `0.2.3-alpha.2`（非破坏性，旧版本仍全部覆盖）
