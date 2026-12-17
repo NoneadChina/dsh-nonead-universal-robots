@@ -2,6 +2,15 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/) 与 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.9.3] - 2026-12-17
+
+### 兼容性 —— 支持窗口扩到宿主 DSH `0.3.0-rc.3`（非破坏性，旧版本仍全部覆盖）
+
+- **peer 各追加一段预发布区间**：`@deepseek-ai/dsh` / `dsh-tools` 追加 `|| >=0.3.0-0 <0.3.1`，覆盖 `0.3.0` 预发布三元组的全部版本；`0.2.1`～`0.2.9` 旧窗口与 cordis `4.2.1`、schemastery `3.20.1` 原样保留，没有收窄。
+- **本机宿主实测为 DSH `0.3.0-rc.3` / cordis `4.2.1` / schemastery `3.20.1`**：向后兼容矩阵各补一条，扩到 **14/14/10/10** 个版本（dsh 与 dsh-tools 各补 `0.3.0-rc.3`）。
+- **校验**：对 rc.3 桌面版 app.asar 运行 `npm run check:host:strict` 全部通过 —— 4 个 peer 满足、4 个兼容矩阵全绿、104/104 工具在宿主真实 DSL 注册成功、4 条孪生只读路由与 `dsh.client` 声明均通过；`npm run check` 与 `npm test` 通过。
+- **无运行时行为变更**：0.9.2 的服务端与客户端代码在该宿主上原样工作；rc.3 的 WebServer 路由契约（auth 默认 `required`，handler 仍为 `(req, res, peer?)`）与客户端用到的 `ui-sidebar-right` 槽位/指南契约均未变化。
+
 ## [0.9.2] - 2026-12-07
 
 ### 兼容性 —— 实测并收录宿主 DSH `0.2.3-alpha.4`（非破坏性，声明窗口不变）

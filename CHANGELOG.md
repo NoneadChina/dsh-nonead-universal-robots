@@ -2,6 +2,15 @@
 
 This project adheres to [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
 
+## [0.9.3] - 2026-12-17
+
+### Compatibility — widen the window to host DSH `0.3.0-rc.3` (non-breaking; every older version stays covered)
+
+- **One pre-release clause appended per peer**: `@deepseek-ai/dsh` / `dsh-tools` gain `|| >=0.3.0-0 <0.3.1`, covering the whole `0.3.0` pre-release triple. The `0.2.1`–`0.2.9` clauses and the `cordis` `4.2.1` / `schemastery` `3.20.1` stables stay covered and were not touched.
+- **The host measured on this machine is DSH `0.3.0-rc.3` / cordis `4.2.1` / schemastery `3.20.1`**: the backward-compatibility matrix grows to **14/14/10/10** versions (`0.3.0-rc.3` added for dsh and dsh-tools).
+- **Verification**: `npm run check:host:strict` run against the rc.3 desktop app.asar passes — 4 peers satisfied, 4 matrices green, all 104 tools register through the host's real DSL, the 4 twin read-only routes and the `dsh.client` declaration pass; `npm run check` and `npm test` pass.
+- **No runtime behaviour change**: the 0.9.2 server and client code runs unchanged on that host; the rc.3 WebServer route contract (auth defaults to `required`, handlers still `(req, res, peer?)`) and the `ui-sidebar-right` slot/guide contract used by the client are unchanged.
+
 ## [0.9.2] - 2026-12-07
 
 ### Compatibility — verified against and recorded for host DSH `0.2.3-alpha.4` (non-breaking; declaration window unchanged)
