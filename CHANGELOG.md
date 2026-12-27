@@ -2,6 +2,15 @@
 
 This project adheres to [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
 
+## [0.9.6] - 2026-12-27
+
+### Compatibility — adapt to host DSH `0.4.0-rc.1`; widen the supported window's upper bound to `<0.5.0` (non-breaking; every older version stays covered)
+
+- **Upper bound of the last peer clause widened**: `@deepseek-ai/dsh` / `dsh-tools` change `>=0.4.0-0 <0.4.1` to `>=0.4.0-0 <0.5.0`, covering the whole `0.4.x` line (`0.4.0-rc.1` and every stable after it). The `0.2.1`–`0.3.0-rc.3` clauses and the cordis `>=4.0.5-0 <5.0.0 …` / schemastery `>=3.18.5-0 <4.0.0 …` declarations are kept verbatim — nothing was narrowed (rc.1's bundled cordis `~4.3.0` / schemastery `~3.21.0` already fall inside the existing ranges).
+- **Backward-compatibility matrix grown**: `0.4.0-rc.1` added for dsh / dsh-tools, `4.3.0` for cordis, `3.21.0` for schemastery — now **17/17/12/12** versions.
+- **Verification**: `check-host-compat --strict` passes against both a temporary npm-installed host (`@deepseek-ai/dsh@0.4.0-rc.1` + `dsh-tools@0.4.0-rc.1`) and the local 0.4.0-alpha.1 desktop app.asar — peers satisfied, all matrices green, 104/104 tools register through the host's real DSL, the twin read-only routes and the `dsh.client` declaration pass; `npm run check` and `npm test` pass.
+- **No runtime behaviour change**: the 0.9.4 server and client code runs unchanged on the rc.1 host.
+
 ## [0.9.4] - 2026-12-24
 
 ### Compatibility — widen the window to host DSH `0.4.0-alpha.1` (non-breaking; every older version stays covered)

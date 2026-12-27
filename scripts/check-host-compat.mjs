@@ -377,8 +377,8 @@ function hostEntry(hostModules, specifier) {
 }
 
 /**
- * 选择宿主：显式 `--host-asar` 优先；否则自动探测 DSH Desktop 的 asar 安装；
- * 都没有才退回磁盘上的 `node_modules` 形态（`findHostModules`）。
+ * 选择宿主：显式 `--host-asar` 或显式位置参数 node_modules 优先；否则自动探测 DSH Desktop
+ * 的 asar 安装；都没有才退回磁盘上的 `node_modules` 形态（`findHostModules`）。
  *
  * 自动探测的意义：发布门禁 `check:host:strict` 在"已安装 DSH Desktop 的普通发布机"上必须能跑，
  * 而不是要求发布者手工传一个随机器而变的 asar 路径。
@@ -392,6 +392,9 @@ const asarHost = (() => {
       process.exit(2)
     }
   }
+  // 显式传了位置参数 node_modules（例如对 npm 安装的预发布宿主做验证）时，自动探测
+  // 不能抢先把结论变成桌面上那台 asar 宿主 —— 显式优先。
+  if (EXPLICIT_HOST !== undefined) return undefined
   for (const candidate of desktopAsarCandidates()) {
     try {
       const host = createAsarHost(candidate)
@@ -474,10 +477,10 @@ else {
    * 预发布版本的纯区间时，这里立刻变红 —— 而不是等某个还在用旧宿主的用户装不上才发现。
    */
   const PEER_HISTORY = {
-    '@deepseek-ai/dsh': ['0.2.1-alpha.1', '0.2.1-alpha.5', '0.2.1-rc.1', '0.2.1-rc.5', '0.2.2-alpha.2', '0.2.2-alpha.3', '0.2.2-rc.1', '0.2.2-rc.2', '0.2.2', '0.2.3-alpha.2', '0.2.3-alpha.3', '0.2.3-alpha.4', '0.2.9', '0.3.0-rc.3', '0.3.0-rc.5', '0.4.0-alpha.1'],
-    '@deepseek-ai/dsh-tools': ['0.2.1-alpha.1', '0.2.1-alpha.5', '0.2.1-rc.1', '0.2.1-rc.5', '0.2.2-alpha.2', '0.2.2-alpha.3', '0.2.2-rc.1', '0.2.2-rc.2', '0.2.2', '0.2.3-alpha.2', '0.2.3-alpha.3', '0.2.3-alpha.4', '0.2.9', '0.3.0-rc.3', '0.3.0-rc.5', '0.4.0-alpha.1'],
-    '@deepseek-ai/cordis': ['4.0.5-alpha.1', '4.0.5-alpha.2', '4.0.5', '4.0.6-alpha.1', '4.0.6-alpha.2', '4.0.6', '4.1.0', '4.2.0-alpha.1', '4.2.0-alpha.2', '4.2.0-alpha.3', '4.2.2-alpha.3'],
-    '@deepseek-ai/schemastery': ['3.18.5-alpha.1', '3.18.5-alpha.2', '3.18.5', '3.18.6-alpha.1', '3.18.6-alpha.2', '3.18.6', '3.19.0', '3.20.0-alpha.1', '3.20.0-alpha.2', '3.20.0-alpha.3', '3.20.2-alpha.3'],
+    '@deepseek-ai/dsh': ['0.2.1-alpha.1', '0.2.1-alpha.5', '0.2.1-rc.1', '0.2.1-rc.5', '0.2.2-alpha.2', '0.2.2-alpha.3', '0.2.2-rc.1', '0.2.2-rc.2', '0.2.2', '0.2.3-alpha.2', '0.2.3-alpha.3', '0.2.3-alpha.4', '0.2.9', '0.3.0-rc.3', '0.3.0-rc.5', '0.4.0-alpha.1', '0.4.0-rc.1'],
+    '@deepseek-ai/dsh-tools': ['0.2.1-alpha.1', '0.2.1-alpha.5', '0.2.1-rc.1', '0.2.1-rc.5', '0.2.2-alpha.2', '0.2.2-alpha.3', '0.2.2-rc.1', '0.2.2-rc.2', '0.2.2', '0.2.3-alpha.2', '0.2.3-alpha.3', '0.2.3-alpha.4', '0.2.9', '0.3.0-rc.3', '0.3.0-rc.5', '0.4.0-alpha.1', '0.4.0-rc.1'],
+    '@deepseek-ai/cordis': ['4.0.5-alpha.1', '4.0.5-alpha.2', '4.0.5', '4.0.6-alpha.1', '4.0.6-alpha.2', '4.0.6', '4.1.0', '4.2.0-alpha.1', '4.2.0-alpha.2', '4.2.0-alpha.3', '4.2.2-alpha.3', '4.3.0'],
+    '@deepseek-ai/schemastery': ['3.18.5-alpha.1', '3.18.5-alpha.2', '3.18.5', '3.18.6-alpha.1', '3.18.6-alpha.2', '3.18.6', '3.19.0', '3.20.0-alpha.1', '3.20.0-alpha.2', '3.20.0-alpha.3', '3.20.2-alpha.3', '3.21.0'],
   }
   for (const [name, versions] of Object.entries(PEER_HISTORY)) {
     const declared = manifest.peerDependencies?.[name]
